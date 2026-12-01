@@ -1,0 +1,34 @@
+Generative AI Usage Summary (Extra Deliverable)
+
+User: Requested a complete architecture breakdown and file structure to complete the Extra Deliverable and achieve an A grade.
+Answer: Provided a recommended project structure consisting of oscillation_solver.py, deliverable_extra.ipynb, generate_data.py, requirements.txt, git_log.txt, and ai_summary.md. Explained the purpose and responsibilities of each file.
+
+User: Asked for assistance deriving the exact symbolic solution to the mass-spring differential equation 2x''(t) + 200x(t) = 0.
+Answer: Recommended using sympy.Symbol and sympy.dsolve with the initial conditions x(0) = 1.5 and x'(0) = 0. The resulting analytical solution was x(t) = 1.5 cos(10t). Explained how to convert the symbolic expression into a numerical function using sympy.lambdify.
+
+User: Asked how to calculate a single-sided FFT amplitude spectrum from noisy sensor readings using SciPy.
+Answer: Provided an implementation using scipy.fft.rfft and scipy.fft.rfftfreq, with magnitude scaling by 2/N to recover the physical displacement amplitudes. The analysis identified the natural frequency at approximately 1.59 Hz and electrical noise at 60.0 Hz.
+
+User: Asked how to isolate the natural frequency while suppressing 60 Hz electrical interference.
+Answer: Recommended a fourth-order Butterworth low-pass filter using scipy.signal.butter, with a 10 Hz cutoff frequency. Applied zero-phase filtering using scipy.signal.filtfilt to avoid introducing phase shifts.
+
+User: Asked how to quantitatively evaluate the effectiveness of noise reduction.
+Answer: Implemented a Root Mean Square Error (RMSE) comparison between the noisy and filtered signals against the clean analytical reference signal. The results demonstrated a reduction in RMSE from approximately 0.88 m to 0.02 m.
+
+User: Requested a comprehensive three-panel visualization matching the assignment specifications.
+Answer: Created a Matplotlib figure containing three subplots: the complete time-domain signal, the FFT amplitude spectrum with the filter cutoff frequency indicated, and a zoomed-in comparison of the signals over the interval from 0 to 2 seconds.
+
+User: Reported an IndentationError when executing oscillation_solver.py.
+Answer: Identified incorrect indentation caused by copying and pasting code and provided corrected function definitions using consistent four-space indentation.
+
+User: Asked where to place generate_data.py and how to manage it using Python and Git.
+Answer: Recommended placing the script in the project's root directory to ensure straightforward local imports and adding the file to Git tracking.
+
+User: Asked whether the dependencies listed in requirements.txt were sufficient.
+Answer: Confirmed that numpy, scipy, sympy, matplotlib, and jupyter covered the project's required Python dependencies.
+
+User: Asked how to export deliverable_extra.ipynb to PDF without losing figures or code blocks.
+Answer: Explained how to export the notebook to HTML through VS Code and subsequently print it to PDF using a web browser, ensuring that background graphics were enabled.
+
+User: Asked how to generate the required git_log.txt file using the terminal.
+Answer: Provided the following Bash command to export the Git commit history into the required text file: git log --graph --pretty=format:"%h - %an, %ar : %s" > git_log.txt
